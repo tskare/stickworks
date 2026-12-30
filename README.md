@@ -2,9 +2,9 @@
 
 **Stickworks** is a real-time, physically modeled drum kit and acoustics research platform, with both CPU and GPU drum models.
 
-Every drum and cymbal is synthesized and playable live. Mode tables are fitted offline from personal and CC0 recordings (or generated from physical laws) and driven in real time by modal filter banks, nonlinear coupling schemes, finite-difference grids, and waveguide meshes. Note that some of the bloom and hi-hat models are developed and tuned by hand rather than physically derived.
-
 ![Stickworks UI](docs/images/stickworks-ui.png)
+
+Each drum and cymbal is synthesized and playable live. As they are built from modal filter banks, nonlinear coupling schemes, finite-difference grids, and waveguide meshes, parameters can be adjusted live as you play as well. please note: some of the bloom and hi-hat models are developed and tuned by hand rather than based fully on physical properties.
 
 **AI Disclosure and License**: This project has been developed using directed AI agents -- primarily Gemini 3/4 and Claude Code 2025-2026. As I told them to reference a few projects and GPU experiments from my PhD research, and as this started as an attempt to tidy those up and increase performance, this is released under a similar permissive open-source license.
 
