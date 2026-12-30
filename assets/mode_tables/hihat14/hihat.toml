@@ -1,0 +1,86 @@
+# The playable hi-hat's laws: everything about hihat_modal that isn't a Mode. tools/hihat_data_gen embeds this file and
+# the
+# CSVs beside it at build time, so an edit here is heard after the next build. `hihat_lab --set law=value` tries a value
+# without one, and `hihat_lab show <recordings>` says where the Model and the recordings part.
+#
+# A list of six is one gain in dB per band, centred on 354, 707, 1414, 2828, 5657 and 11314 Hz and read off in between.
+# A
+# list of four belongs to the noise: the driven Modes' stages (1.2-2.5, 2.5-5, 5-10 and 10+ kHz) or the filters' bands.
+# "Fitted" laws come from `hihat_lab fit` on Virtuosity's recordings (velocity 0.2 for the softest layer, 1 for the
+# hardest), then rounded and evened out by hand. The rest are the research prototype's (render_hihat_v2.cpp), or judged.
+
+# ---- Levels, and how they follow velocity ----
+outputDb = -12                                      # A hard open Strike then peaks at about -6 dBFS.
+# The open ring grows as velocity^1.6, 22 dB from the softest layer to the hardest. Fitted.
+strengthExponent = 1.6
+# A closed one as velocity^2.3, 32 dB: soft closed Strikes are nearly all stick. Fitted.
+closedExponent = 2.3
+tickExponent = 0.9                                  # The stick itself grows much less.
+strikeJitter = 0.10                                 # Each Mode differs by up to 1.7 times this from Strike to Strike.
+
+# ---- The stick on an open hat (fitted), and where it lands ----
+openStrikeDb = [-4, -4.5, -8, -2, -10, -4]          # On the open table, whose own balance is a soft Strike's ring.
+# Added by the shank on the edge, all of it at Stick Tip / Shank = 1.
+shankDb = [7, 5, 2, 1, 0, -1]
+bellDb = [-8, -3, 4, 4, -2, -5]                     # Added on the bell.
+tickTipMs = 0.5                                     # How long the tip's tick lasts, and the shank's.
+tickShankMs = 1.0
+tickOpenDb = [-36, -24, -16, -5]                    # The tick on an open hat, in 0.7-2, 2-4, 4-8 and 8-18 kHz.
+tickClosedDb = [-36, -28, -8, -9]                   # And on a closed one.
+tickShankDb = [6, 3, 0, -2]                         # What the shank adds to it.
+# The bottom cymbal's share of a Strike on the top one, open and closed.
+bottomLeakOpen = 0.12
+bottomLeakClosed = 0.48
+
+# ---- The clamp: extra decay per second ----
+clampLoose = 5                                      # A closed hat at Pedal Tightness 0 ...
+# ... and at 1. In between, by ratio. The recorded closed hat sits at 0.3.
+clampTight = 110
+# How much of it each band takes when tight: the lows die first, in some 30 ms.
+tightClampShape = [2.6, 2.5, 2.2, 1.4, 1.0, 1.0]
+# How far a full press of the pedal tightens it, on the modifier's scale.
+pressTightness = 0.4                                # What pressing on past a resting foot adds, on the modifier's scale.
+clampLoosen = 0.5                                   # A ringing pair lifts off a loose clamp: how much, for ClampModal.
+proxRate = 0.5                                      # Just before the rims meet, on an open hat.
+
+# ---- ClampModal (fitted) ----
+# The stick on the open table, closed. Also where the rims only brush, for all three.
+modalStrikeDb = [9, -12, -10, -6, -10, -8]
+modalClampShape = [0.7, 1.3, 1.05, 0.8, 0.9, 0.7]   # How much of a loose clamp each band takes.
+modalSizzle = 0.01                                  # How much of the rims' clatter still sizzles.
+
+# ---- DualTable (fitted) ----
+dualTableDb = -10                                   # The closed table's level.
+dualStrikeDb = [-12, -18, -20, -12, -24, -24]       # What the open table still gets.
+
+# ---- MicroContact (fitted) ----
+microStrikeDb = [10, -12, -15, -6, -18, -10]        # The stick on the open table.
+microClampShape = [0.7, 0.7, 0.7, 0.8, 1.2, 1]      # As ClampModal's.
+microClamp = 0.85                                   # Its clamp against ClampModal's, since the friction takes the rest.
+microLoosen = 0.5                                   # As clampLoosen.
+microStick = 50                                     # The rims hold below this sliding speed, mm/s, ...
+microSlip = 600                                     # ... and chatter fully some way over this one.
+microReleaseMs = 5                                  # How fast the chatter lets go.
+frictionDb = [-16, -10, -9, -6]                     # What it drives: the Modes ...
+frictionFillDb = [-40, -15, -19, -28]               # ... and noise in 1.2-3.5, 3.5-6.5, 6.5-11 and 11-18 kHz.
+
+# ---- The sizzle of a half-open hat (fitted) ----
+sizzleExponent = 0.5                                # Its level goes as its energy to this power.
+sizzleDb = [-13, -9, -16, -7]                       # The Modes, then the noise, as for the friction.
+sizzleFillDb = [-32, -24, -28, -26]
+
+# ---- The Bloom of a hard open Strike (ADR 0004; fitted) ----
+bathMs = 165                                        # How long the slow Modes' lost energy goes on feeding it ...
+stageMs = 6                                         # ... and how long it takes from each stage to the next.
+bloomDb = [7, 6, -2, -2]                            # The Modes, then the noise.
+bloomFillDb = [-40, -30, -28, -30]
+
+# ---- The foot: the chick, the splash and the bark ----
+# Shaped on the prototype's, which was judged by ear. Against each hat's own hard open Strike the claps are 4 to 7 dB under
+# the prototype's; against its hard closed Strike they are level with it, and a bark is louder, because the open ring
+# under it is. The recorded foot is far softer than either.
+chickLevel = 0.32                                   # The whole of it.
+impactDb = [-7, -12, -1, 6, -1, 7]                  # The clap on the plates' Modes.
+barkReach = 2.5                                     # How much what still rings makes the rims bite.
+thudLevel = 1.3                                     # The closed pair's body, at 265 Hz.
+airLevel = 0.18                                     # The air squeezed out, 3-9 kHz.

@@ -1,0 +1,19 @@
+# Drum data, copied row for row from .scratch/drum-shells/prototypes/04-reference-targets/kick_modes.csv (drum-kit ticket 06).
+# Library: Virtuosity Drums (Versilian Studios), https://github.com/sfzinstruments/virtuosity_drums. Licence: CC0 1.0.
+# Drum: kick, snares off. Mic: kick mic (kickmic). Velocity layer: vl1, the softest of 4, round robin 1 (kickmic_kick_snoff_vl1_rr1).
+# Extraction: fitted on 2026-12-19 for drum-shells ticket 04. The script that wrote it was not kept, so there is no command to give.
+# Levels are at the onset, full scale = 1. Neighbouring rows that share a decay and a level are one spectral cluster split
+# in several, so the table played as it stands comes out 3 to 10 dB louder than its recording (snare hoop: 6 dB softer).
+freq_hz,decay_per_s,level,phase_rad
+40.13026,2.759669,0.002374029,0.2740567
+83.43458,7.832758,0.03116809,-1.050949
+108.3594,7.837325,0.02754235,-1.376874
+145.788,2.047333,0.002868907,-1.869486
+152.2477,2.04142,0.002856844,2.594076
+164.7715,2.0163,0.002745659,-0.9174793
+207.7611,3.866156,0.0006850271,-1.612745
+219.6476,3.866156,0.0006850271,3.060447
+224.0742,3.866156,0.0006850271,2.446278
+379.1256,8.164907,0.0007908555,-2.418023
+386.1991,8.164907,0.0007908555,2.952524
+445.4895,3.648365,0.0001685781,2.1571

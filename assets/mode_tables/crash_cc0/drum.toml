@@ -1,0 +1,63 @@
+# Drum data: crash_cc0, fitted from Virtuosity Drums (CC0 1.0).
+# Source: Virtuosity Drums (CC0 1.0), Samples/oh/crash (https://github.com/sfzinstruments/virtuosity_drums).
+# Modes fitted from the softest velocity layer (low band below 340 Hz stitched from the loud layer);
+# Wash table drawn from the loudest layer's line-free floor. Bloom starting values follow the Prototype 33 v2 fit.
+
+[drum]
+name = "crash_cc0"
+library = "Virtuosity Drums (CC0 1.0), Samples/oh/crash"
+mode_table_cut_db = 6.0
+peak_target_dbfs = -6.0
+
+[wash]
+crossover_hz = [800.0, 1250.0]
+seed = 1
+
+[excitation]
+dark_db_max = 3.0
+dark_above_hz = 2000.0
+dark_a0 = 0.25
+wash_r1_db = -0.8
+wash_gamma = 1.25
+wash_sat_a = 1.5
+pairing_strength = [0.020, 0.085, 0.420, 1.000]
+pairing_layer = [1, 2, 3, 4]
+velocity_layer_range = [1.0, 4.35]
+
+[tick]
+length_ms = 2.0
+decay_ms = 0.5
+octave_edges_hz = [1000.0, 2000.0, 4000.0, 8000.0, 16000.0]
+octave_db = [0.0, 0.7, 6.9, 6.8]
+level_db = [14.0, 14.0, 14.0, 14.0]
+
+[bloom]
+gamma_max = 6.0
+e_half = 0.20
+hill_p = 2.5
+drain_band_hz = [270.0, 400.0, 1300.0, 1900.0]
+tau_bath_s = 0.45
+tau_stage_s = 0.042
+octave_edges_hz = [1000.0, 2000.0, 4000.0, 8000.0, 16000.0]
+stage_m = [1.0, 1.25, 1.70, 2.26]
+stage_knee = 1.0
+stage_gain = [0.015, 0.20, 0.10, 0.025]
+noise_bw_hz = 60.0
+drive_compress = 0.0
+fill_gain = 0.20
+fill_q = 0.15
+fill_cap = 1.4
+
+[spot.bow]
+mode_hz = [200.0, 1000.0, 3000.0]
+mode_db = [-8.0, -6.0, -1.0]
+wash_db = -8.0
+tick_db = 2.0
+tick_octave_db = [0.0, 4.0, 8.0, 10.0]
+
+[spot.bell]
+mode_hz = [200.0, 1000.0, 2000.0, 4000.0, 9000.0]
+mode_db = [-10.0, -7.0, 2.0, 3.0, -3.0]
+wash_db = -12.0
+tick_db = 0.0
+tick_octave_db = [0.0, 4.0, 5.0, 5.0]

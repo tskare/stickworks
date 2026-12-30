@@ -1,0 +1,50 @@
+# Drum data: the snare's heads as recorded (the snare's third and fourth rounds, drum-kit ticket 06). The build compiles this table in.
+# Library: Virtuosity Drums (Versilian Studios), https://github.com/sfzinstruments/virtuosity_drums. Licence: CC0 1.0.
+# batter: snares off, snare mic, velocity layers 3 to 8 of 12, center and off-center Strikes together: one set of frequencies and
+# decays for all 12 recordings (99.3 % of their energy from 10 to 300 ms, 120 Hz to 1.5 kHz). (m, n) is the shape whose strength at
+# the two Strike positions fits best, not a proof of what the Mode is. The first row is the note; level is a factor on
+# the Model's own law, negative where the mic hears the Mode the other way round. level_wired: the same with the wires on, which
+# change what the head rings at (the note loses its slow partner); some rows sound only with them, or only without.
+# resonant: what the snare wires shake out of the bottom head, from the snares-on recordings; heard only through the wires.
+# Extraction: .scratch/drum-kit/prototypes/snare-v3/ (poles.py, table.py); both levels: snare-v4/ (stage.py, export4.py).
+head,m,n,second,freq_hz,angle_rad,decay_per_s,level,level_wired,wires
+batter,0,1,0,229.200,0.600000,39.3646,1,1,0
+batter,0,1,1,226.525,0.600000,16.8284,1.67,0,0
+batter,0,1,1,180.225,0.600000,6.9949,0.0575962,0.0635719,0
+batter,0,1,1,230.500,0.600000,110.0000,0,-3.7315,0
+batter,0,1,1,220.209,0.600000,47.4549,0,3.9895,0
+batter,1,1,0,332.476,-0.185398,11.5019,1.2674,0.49511,0
+batter,1,1,1,335.501,-0.185398,11.0174,1.21231,0.473591,0
+batter,2,1,0,486.455,0.207301,4.1778,0.735072,1.60369,0
+batter,2,1,1,489.267,0.207301,5.2472,0.189223,0.412823,0
+batter,0,2,0,540.473,0.600000,67.8455,1.55644,0,0
+batter,0,2,1,550.726,0.600000,71.2532,2.25554,0,0
+batter,0,2,0,386.000,0.600000,53.0000,0,-1.19169,0
+batter,0,2,1,546.000,0.600000,55.0000,0,3.50681,0
+batter,3,1,0,622.179,0.338201,3.7933,-1.5966,0.755623,0
+batter,3,1,1,628.344,0.338201,3.0757,-2.15987,1.0222,0
+batter,1,2,0,662.926,-0.185398,30.2730,-1.31504,0.622368,0
+batter,1,2,1,671.333,-0.185398,24.4501,-1.70562,0.80722,0
+batter,0,2,0,756.124,0.600000,65.9602,-0.21757,-0.555152,0
+batter,4,1,0,758.375,0.403650,3.7134,-0.185261,-0.47271,0
+batter,2,2,0,837.400,0.207301,9.4808,-1.77274,1.17034,0
+batter,2,2,1,839.887,0.207301,11.9840,-2.09576,1.3836,0
+batter,1,2,0,875.736,-0.185398,31.4312,-0.967726,0.63888,0
+batter,0,3,0,885.399,0.600000,4.9612,-0.0779139,0.0514377,0
+batter,4,1,1,891.231,0.403650,3.4979,-1.90852,1.25998,0
+batter,3,2,0,983.817,0.338201,7.0082,-0.717558,0.473722,0
+batter,3,2,1,993.116,0.338201,5.8889,-0.979893,0.646912,0
+batter,2,3,0,1011.123,0.207301,9.5900,-0.461292,-0.388362,0
+batter,0,3,0,1051.522,0.600000,46.7058,-1.00553,-0.846553,0
+batter,4,2,0,1133.597,0.403650,6.6546,-0.933136,-0.785606,0
+batter,0,4,0,1190.597,0.600000,17.5625,0.073331,-0.150283,0
+batter,0,4,1,1216.671,0.600000,28.4365,0.0938488,-0.192332,0
+batter,3,2,0,1274.635,0.338201,6.4383,0.033465,-0.0685823,0
+batter,0,4,0,1340.440,0.600000,12.3339,0.0252735,-0.0517949,0
+batter,2,3,1,1383.791,0.207301,17.6123,0.0484209,-0.0992327,0
+batter,1,4,0,1413.684,-0.185398,14.7197,0.0171241,-0.0350937,0
+resonant,2,1,0,443.000,0.600000,90.0000,0,0,0.18971
+resonant,0,2,0,546.000,0.600000,60.0000,0,0,0.148333
+resonant,0,3,0,743.000,0.600000,70.0000,0,0,0.187147
+resonant,1,3,0,1020.000,0.600000,90.0000,0,0,0.001
+resonant,1,4,0,1200.000,0.600000,80.0000,0,0,0.001

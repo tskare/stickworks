@@ -1,0 +1,79 @@
+# Drum data: the ride (drum-kit ticket 07). ../crash_cc0/drum.toml has the full schema; here is where these come
+# from. The tables are fitted from Virtuosity Drums (CC0 1.0), whose ride was struck on the bow and on the bell at three
+# velocity layers: tools/mode_extract/mode_extract/ride.py, which also prints the measures quoted below ("ride.py DIR").
+# The library doesn't give the cymbal's size: 20" is the slot this Drum fills in the kit, not a measurement.
+# Working values for tuning by ear: none of it has had a listening check yet.
+
+[drum]
+name = "ride20"
+library = "Virtuosity Drums, Samples/oh/ride"
+mode_table_cut_db = 8.0             # about 1200 Modes: these room recordings' noise turns up in every weaker row
+peak_target_dbfs = -14.0           # the tick adds some 10 dB to that, and a ride sits under the crashes
+
+[wash]
+crossover_hz = [800.0, 1250.0]
+seed = 1
+
+[excitation]
+# A hard Strike on this ride isn't darker at the start: 2-16 kHz grows by as much as the Strike does.
+dark_db_max = 0.0
+dark_above_hz = 2000.0
+dark_a0 = 0.25
+# The line-free floor of 250 Hz-1 kHz is 3.3 dB under the lines at layer 3. It is 7.5 dB under at layer 1, but there the
+# main table was fitted with the floor in it, so the wash adds less.
+wash_r1_db = -3.3
+wash_gamma = 0.5
+wash_sat_a = 4.0
+# The layers' peaks are -29.0, -17.1 and -11.1 dBFS, and the library keeps their levels, so these are ratios of them.
+pairing_strength = [0.127, 0.5, 1.0]
+pairing_layer = [1, 2, 3]
+velocity_layer_range = [0.8, 3.0]
+
+[tick]
+length_ms = 2.0
+decay_ms = 0.5
+octave_edges_hz = [1000.0, 2000.0, 4000.0, 8000.0, 16000.0]
+octave_db = [0.0, 5.0, 12.0, 10.0]  # the bow's first 2 ms
+level_db = [33.0, 33.0, 33.0]       # puts a Strike's peak within 0.1 dB of the recordings' at all three layers
+
+[bloom]
+# The 16" crash's Bloom, restrained until the bow's octaves met the recordings': half its drain, and stage gains set so
+# that a hard Strike without the tick is within 2 dB of layer 3 in each octave from 125 Hz to 8 kHz, at 0.05-0.25 s and
+# at 0.25-1 s (6 dB low at 16 kHz in the first of them). Without the Bloom it falls 6 dB short at 2 and 4 kHz.
+gamma_max = 6.0
+e_half = 0.70
+hill_p = 2.1
+drain_band_hz = [270.0, 400.0, 1300.0, 1900.0]
+tau_bath_s = 0.45
+tau_stage_s = 0.042
+octave_edges_hz = [1000.0, 2000.0, 4000.0, 8000.0, 16000.0]
+stage_m = [1.0, 1.225, 1.675, 2.26]
+stage_knee = 1.0
+stage_gain = [0.45, 0.28, 0.035, 0.02]
+noise_bw_hz = 60.0
+drive_compress = 0.0
+fill_gain = 0.40
+fill_q = 0.15
+fill_cap = 1.4
+
+# Default and Bow play the tables' own Strike, which is on the bow. Bell is measured; Edge is not (the library has no
+# Strike there): it is PROVISIONAL, set by hand to a crash-like Strike.
+[spot.bell]
+# bell_table.csv, a hard Strike on the bell below 7 kHz, in place of the main table there; above, the main table at what
+# the bell's 8 and 16 kHz octaves have over the bow's. Without the main table's low Modes nothing drives the Bloom.
+# A hard Strike is within 2 dB of layer 3 in each octave from 250 Hz to 8 kHz. One table can't also hold how a softer
+# bell dulls: at layers 1 and 2 the 2 and 4 kHz octaves come out 7-15 dB over the recordings'.
+mode_hz = [6999.0, 7001.0, 8000.0, 14000.0]
+mode_db = [-120.0, 4.0, 4.0, 0.5]
+table_cut_db = 6.0
+table_db = -17.9                    # the bell table was fitted at strength 1 and the main table at 0.127
+wash_db = -7.0
+tick_db = -16.0
+tick_octave_db = [0.0, 2.0, 3.0, 4.5]
+
+[spot.edge]
+mode_hz = [200.0, 1000.0, 3000.0, 8000.0]
+mode_db = [4.0, 4.0, 2.0, 0.0]
+wash_db = 6.0
+tick_db = -8.0
+tick_octave_db = [0.0, 3.0, 6.0, 9.0]

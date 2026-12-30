@@ -1,0 +1,7 @@
+.DS_Store
+build/
+build-*/
+render_test_*.wav
+.cache/
+__pycache__/
+*.pyc
